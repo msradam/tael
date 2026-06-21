@@ -1,0 +1,27 @@
+[package]
+name = "tael"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny in-memory natural-language-to-CLI agent powered by a Granite 350M model"
+license = "MIT"
+repository = "https://github.com/msradam/tael"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+encoding_rs = "0.8"
+llama-cpp-2 = "0.1.150"
+rustyline = "18"
+
+[features]
+default = []
+metal = ["llama-cpp-2/metal"]
+cuda = ["llama-cpp-2/cuda"]
+vulkan = ["llama-cpp-2/vulkan"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
